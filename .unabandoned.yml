@@ -1,0 +1,25 @@
+schema: 1
+
+package: "@unabandoned/prism-react-renderer"
+
+upstream:
+  repo: FormidableLabs/prism-react-renderer
+  reason: "no release since 2.4.1 in December 2024"
+
+summary: >-
+  A React component that highlights code with a bundled copy of Prism.
+
+why-forked: >-
+  Docusaurus 3 depends on prism-react-renderer for its code blocks, and upstream brings
+  clsx and @types/prismjs along at runtime. The fork joins the class names itself and
+  declares the few Prism types it uses, so it has no dependencies. It bundles Prism
+  1.30.0 and drops the TypeScript build.
+
+used-by:
+  - consumer: TheTechNetwork/obico-server
+    purpose: >-
+      the documentation website, directly and through @docusaurus/theme-classic
+
+status: active
+
+tags: [react, prism, syntax-highlighting, docusaurus]

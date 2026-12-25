@@ -1,22 +1,25 @@
-<a href="https://commerce.nearform.com/open-source/" target="_blank">
-  <img alt="Prism React Renderer" src="https://oss.nearform.com/api/banner.svg?text=prism+react+renderer" />
-</a>
+# prism-react-renderer
 
-<p align="center" style="font-size: 1.2rem;">
-  A lean <a href="https://github.com/PrismJS/prism">Prism</a> highlighter component for React
-</p>
+> **This is the `unabandoned` fork.** Upstream `prism-react-renderer` has not released since 2.4.1 (December 2024).
+> This fork is published as
+> [`@unabandoned/prism-react-renderer`](https://www.npmjs.com/package/@unabandoned/prism-react-renderer). To switch
+> without touching your code, alias it:
+>
+> ```bash
+> npm install prism-react-renderer@npm:@unabandoned/prism-react-renderer
+> ```
+>
+> What changed since 2.4.1:
+>
+> - It has no dependencies. Prism's types are declared here, not taken from `@types/prismjs`.
+> - It bundles Prism 1.30.0.
+> - It is an ES module, which Node 22.12 and later can also `require`. It needs React 16.8 or later.
+> - `getLineProps` and `getTokenProps` take `className` as a string only, as documented.
+>
+> Report problems with the fork [here](https://github.com/unabandoned/prism-react-renderer/issues), not upstream.
 
-<p align="center">
-  <a href="https://npmjs.com/package/prism-react-renderer"><img src="https://img.shields.io/npm/dm/prism-react-renderer.svg"></a>
-  <a href="https://npmjs.com/package/prism-react-renderer"><img src="https://img.shields.io/npm/v/prism-react-renderer.svg"></a>
-  <a href="https://github.com/FormidableLabs/prism-react-renderer#maintenance-status">
-    <img alt="Maintenance Status" src="https://img.shields.io/badge/maintenance-active-green.svg" />
-  </a>
-</p>
-
-<p align="center">
-  Comes with everything to render Prismjs syntax highlighted code directly in React & React Native!
-</p>
+A lean [Prism](https://github.com/PrismJS/prism) highlighter component for React. It comes with everything to
+render highlighted code directly in React and React Native.
 
 ## Introduction
 
@@ -26,9 +29,9 @@ This library tokenises code using Prism and provides a small render-props-driven
 component to quickly render it out into React. This is why it even works with
 React Native! It's bundled with a modified version of Prism that won't pollute
 the global namespace and comes with
-[a couple of common language syntaxes](./packages/generate-prism-languages/index.ts#L9-L23).
+[a couple of common language syntaxes](./scripts/build-prism.js).
 
-_(There's also an [escape-hatch](https://github.com/FormidableLabs/prism-react-renderer#prism) to use your own Prism setup, just in case)_
+_(There's also an [escape-hatch](#prism) to use your own Prism setup, just in case)_
 
 It also comes with its own [VSCode-like theming format](#theming), which means by default
 you can easily drop in different themes, use the ones this library ships with, or
@@ -36,62 +39,20 @@ create new ones programmatically on the fly.
 
 _(If you just want to use your Prism CSS-file themes, that's also no problem)_
 
-## Table of Contents
-
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-
-- [Installation](#installation)
-  - [Usage](#usage)
-  - [Custom Language Support](#custom-language-support)
-- [Basic Props](#basic-props)
-  - [children](#children)
-  - [language](#language)
-  - [code](#code)
-- [Advanced Props](#advanced-props)
-  - [theme](#theme)
-  - [prism](#prism)
-- [Children Function](#children-function)
-  - [state](#state)
-  - [prop getters](#prop-getters)
-    - [`getLineProps`](#getlineprops)
-    - [`getTokenProps`](#gettokenprops)
-- [Utility Functions](#utility-functions)
-  - [`useTokenize`](#usetokenize)
-  - [`normalizeTokens`](#normalizetokens)
-- [Theming](#theming)
-  - [Using a built-in theme](#using-a-built-in-theme)
-  - [Providing a CSS based theme](#providing-a-css-based-theme)
-- [Upgrade](#upgrade)
-  - [Change module imports](#change-module-imports)
-  - [Change theme imports](#change-theme-imports)
-  - [Check language support](#check-language-support)
-  - [Add language component](#add-language-component)
-- [Development](#development)
-  - [Local Demo](#local-demo)
-- [LICENSE](#license)
-- [Maintenance Status](#maintenance-status)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 ## Installation
 
 This module is distributed via npm which is bundled with node and
 should be installed as one of your project's `dependencies`:
 
 ```sh
-# npm
-npm install --save prism-react-renderer
-# yarn
-yarn add prism-react-renderer
-# pnpm
-pnpm add prism-react-renderer
+npm install prism-react-renderer@npm:@unabandoned/prism-react-renderer
 ```
 
 > Prism React Renderer has a peer dependency on `react`
 
 ### Usage
 
-Prism React Renderer has a named export for the `<Highlight />` component along with `themes`. To see Prism React Render in action with base styling, clone the repo and follow the [steps for local development](#development).
+Prism React Renderer has a named export for the `<Highlight />` component along with `themes`.
 
 ```tsx
 import React from "react"
@@ -139,7 +100,7 @@ ReactDOM
 
 ### Custom Language Support
 
-By default `prism-react-renderer` only includes a [base set of languages](https://github.com/FormidableLabs/prism-react-renderer/blob/master/packages/generate-prism-languages/index.ts#L9-L23) that Prism supports. 
+By default `prism-react-renderer` only includes a [base set of languages](./scripts/build-prism.js) that Prism supports. 
 
 > _Note_: Some languages (such as Javascript) are part of the bundle of other languages
 
@@ -160,8 +121,6 @@ require("prismjs/components/prism-applescript")
 This is the list of props that you should probably know about. There are some
 [advanced props](#advanced-props) below as well.
 
-Most of these [advanced props](#advanced-props) are included in the `defaultProps`.
-
 ### children
 
 > `function({})` | _required_
@@ -174,7 +133,7 @@ the section "[Children Function](#children-function)".
 > `string` | _required_
 
 This is the language that your code will be highlighted as. You can see a list
-of all languages that are supported out of the box [here](./packages/generate-prism-languages/index.ts#L9-L23). Not all languages are included and the list of languages that are currently is a little arbitrary. You can use the [escape-hatch](https://github.com/FormidableLabs/prism-react-renderer#prism) to use your own Prism setup, just in case, or [add more languages to the bundled Prism.](https://github.com/FormidableLabs/prism-react-renderer#faq)
+of all languages that are supported out of the box [here](./scripts/build-prism.js). Not all languages are included and the list of languages that are currently is a little arbitrary. You can use the [escape-hatch](#prism) to use your own Prism setup, just in case, or [add more languages to the bundled Prism.](#custom-language-support)
 
 ### code
 
@@ -325,7 +284,7 @@ This is a React hook that tokenizes code using Prism. It returns an array of tok
 
 Takes an array of Prism’s tokens and groups them by line, converting strings into tokens. Tokens can become recursive in some cases which means that their types are concatenated. Plain-string tokens however are always of type `plain`.
 
-- `PrismToken` is an internal alias for `Token` exported by `prismjs` and is defined [here](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/prismjs/index.d.ts#L347).
+- `PrismToken` is a token as Prism makes it, with a `type`, a `content` and an optional `alias`.
 
 - `Token` is an internal object that represents a slice of tokenized content for Prism with three properties:
   - `types: string[]`: an array of types that indicate the purpose and styling of a piece of text
@@ -336,8 +295,7 @@ Takes an array of Prism’s tokens and groups them by line, converting strings i
 
 ### Using a built-in theme
 
-The `defaultProps` you'd typically apply in a basic use-case, contain a default theme.
-This theme is [vsDark](./packages/prism-react-renderer/src/themes/vsDark.ts).
+The default theme is [vsDark](./src/themes/vsDark.js).
 
 ```jsx
 import { Highlight, themes } from 'prism-react-renderer';
@@ -408,7 +366,7 @@ const Content = (
 
 > By default prism-react-renderer only includes a base set of languages that Prism supports. Depending on your app's build system you may need to await the import or use require to ensure window.Prism exists before importing the custom languages.
 
-See: https://github.com/FormidableLabs/prism-react-renderer#custom-language-support
+See: #custom-language-support
 
 Install prismjs (if not available yet):
 
@@ -436,41 +394,15 @@ require("prismjs/components/prism-applescript")
 
 ## Development
 
-Local development setup can be run with the following commands running Node 18.x. This project uses corepack to specify its package manager version and you should have it enabled locally using `corepack enable`.
+`src/` is published as it is, without a build. `src/prism.min.js` is the exception: it is generated from the
+installed `prismjs`, and a test checks that it is up to date. After updating `prismjs`, or changing the list of
+languages in `scripts/build-prism.js`, run:
 
-```
-$ pnpm install
-$ pnpm build
-$ pnpm test
-```
-
-### Local Demo
-
-To run the local demo, ensure you have first run `pnpm build`, then run `pnpm start:demo` and open the provided URL to the demo site in your terminal.
-
-```
-$ pnpm build
-$ pnpm start:demo
+```sh
+npm run build:prism
+npm test
 ```
 
-The workspace projects are linked, so changes can be hot reloaded during development by running multiple terminals
+## License
 
-```
-// terminal 1
-$ pnpm build:watch
-```
-
-```
-// terminal 2
-$ pnpm start:demo
-```
-
-## LICENSE
-
-MIT
-
-## Maintenance Status
-
-**Active:** Nearform is actively working on this project, and we expect to continue work for the foreseeable future. Bug reports, feature requests and pull requests are welcome.
-
-[maintenance-image]: https://img.shields.io/badge/maintenance-active-green.svg
+[MIT](./LICENSE)
