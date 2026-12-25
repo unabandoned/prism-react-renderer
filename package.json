@@ -1,6 +1,6 @@
 {
   "name": "@unabandoned/prism-react-renderer",
-  "version": "2.4.1",
+  "version": "3.0.0",
   "description": "Renders highlighted Prism output using React",
   "homepage": "https://github.com/unabandoned/prism-react-renderer#readme",
   "repository": {
