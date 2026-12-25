@@ -1,5 +1,16 @@
 # prism-react-renderer
 
+## [3.0.0](https://github.com/unabandoned/prism-react-renderer/compare/prism-react-renderer-v2.4.1...prism-react-renderer-v3.0.0) (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* onboard as @unabandoned/prism-react-renderer ([#1](https://github.com/unabandoned/prism-react-renderer/issues/1))
+
+### Features
+
+* onboard as @unabandoned/prism-react-renderer ([#1](https://github.com/unabandoned/prism-react-renderer/issues/1)) ([b70871d](https://github.com/unabandoned/prism-react-renderer/commit/b70871dc566840e4805536e1915918e4c00fd3a4))
+
 ## 2.4.1
 
 ### Patch Changes
