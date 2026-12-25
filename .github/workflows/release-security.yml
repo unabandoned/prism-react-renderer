@@ -1,0 +1,13 @@
+name: release-security
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  contents: read
+jobs:
+  security-release:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: unabandoned/.github/.github/workflows/reusable-release-security.yml@2b24d5224f89e82083ff3e6e5db929933a28071e # v1.3.20
+    secrets: inherit
